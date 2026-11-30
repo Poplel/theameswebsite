@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Theames</title>
-    <meta name="description" content="Theames — themes and mods for the Microsoft Teams desktop app, for Windows and macOS">
+    <meta name="description" content="Theames — a modloader for Microsoft Teams">
     <link rel="icon" href="/logo.png">
     <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css">
     <link rel="stylesheet" href="/style.css?v=20261130b">
@@ -44,7 +44,7 @@
 
                 <div class="callout">
                     <p><strong>TLDR; Theames is a modloader for Teams. You use <code>.theame</code> files to add new mods and theames.</strong>
-                    You choose what's on from a <strong>Theames</strong> item inside Teams' own "..." menu.<br>
+                    You choose what's on from a <strong>Theames</strong> item inside Teams' own "..." menu, or the extension on Chrome.<br>
                     <strong>Get themes from the <a href="/marketplace">marketplace</a>.</strong></p>
                 </div>
 
@@ -75,7 +75,7 @@
                 <h3>Windows</h3>
                 <ol class="steps">
                     <li>Unzip the download and run <code>Theames.exe</code>.</li>
-                    <li>Windows SmartScreen may warn you. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+                    <li>Windows SmartScreen may warn you because I cannot afford to get it signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
                     <li>On first run Theames adds a <strong>Theames</strong> shortcut to the Start menu and desktop and pins it to the taskbar. Open Teams from that shortcut from now on.</li>
                 </ol>
                 <h3>macOS</h3>
@@ -93,27 +93,24 @@
                 </ol>
                 <p>Theames checks for new versions of itself and your themes, and asks before installing anything: a <strong>Theames updates available</strong> box appears in Teams, and nothing changes until you choose <strong>Update</strong>. <strong>Settings</strong> at the bottom of the panel lists what's available, and has <strong>Check for updates automatically</strong> and a <strong>Check now</strong> button. Each theme has its own <strong>Check for updates</strong> switch. Every download is checked against a SHA-256 hash published on a separate server (<code>hashes.pophosting.xyz</code>), not the one the file comes from. Installed theme files are checked every time they load, against the hashes of the versions you trusted. Those are kept in an encrypted store whose key is in the macOS Keychain or protected by your Windows login. A theme you add by hand waits until you click <strong>Trust…</strong> in the panel.</p>
 
-                <h2>What a theame can change</h2>
+                <h2>What can a theame have?</h2>
                 <ul>
                     <li><strong>Backgrounds</strong>: an image, colour or gradient behind the whole Teams window</li>
                     <li><strong>Chat styles</strong>: CSS for the chat and message area</li>
-                    <li><strong>Mods</strong>: JavaScript that changes how Teams looks and works. Several can be on at once</li>
-                    <li><strong>Icon</strong>: the app icon. On macOS this is the Teams icon itself; on Windows it is the Theames shortcut</li>
-                    <li><strong>Settings</strong>: colours, sliders and switches a theme exposes, which you adjust in the Theames panel</li>
+                    <li><strong>Mods</strong>: JavaScript that changes how Teams looks and works.</li>
+                    <li><strong>Icon</strong>: the app icon. On macOS this is the Teams icon itself; on Windows it is the Theames shortcut, on Chrome, it's the tab favicon.</li>
+                    <li><strong>Settings</strong>: colours, sliders and switches a theme exposes, which can be adjusted in the Theames panel</li>
                 </ul>
                 <p>Want to make your own? The <a href="/docs">.theame format docs</a> cover everything a theme can contain.
                 Send finished ones to <a href="mailto:me@poplel.xyz?subject=Theame%20for%20the%20marketplace">me@poplel.xyz</a> to get them listed.</p>
 
                 <h2>How it works</h2>
-                <p>The new Teams draws its window in a Microsoft Edge WebView2. Theames starts Teams with a small browser extension that
-                Theames writes itself, and nothing else: since 2.0 there's no debugging port, so other programs on your computer can't take
-                control of Teams through Theames. The extension adds your selected theme parts to every Teams window. Mods are files
-                the browser injects, never code built from text.</p>
+                <p>The new Teams draws its window in a Microsoft Edge WebView2. Theames starts Teams with a small browser extension which adds your selected theame mod and theme parts to every Teams window. </p>
                 <p>The extension and Theames talk over an encrypted, paired channel. They pair once using a one-time code, then every
                 session gets its own AES-256 key from an elliptic-curve key exchange. Every message is encrypted and numbered, so it
                 can't be read, changed or replayed. Theames has no window of its own. On macOS it stays running in the background and
                 reconnects whenever Teams opens. On Windows it runs while Teams is open and quits when Teams does.</p>
-                <p>To remove it, use <strong>Uninstall Theames</strong> in the panel. That puts Teams back the way it was and keeps your downloaded themes.</p>
+                <p>To remove it, just select <strong>Uninstall Theames</strong> in the panel.</p>
             </main>
         </div>
 
