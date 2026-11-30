@@ -1,2 +1,2 @@
-64d16f0e7f651f4c5d592bccceb930be5bdd34cfdd04fff9ed998dc2ed489451  Theames-2.0.1-macOS.dmg
-846c087af98f9a689e361bf6a8f5a5c67a37516c1bb53f30fef14eba5720cfcf  Theames-2.0.1-Windows-x64.zip
+f87312c0eaaea6b4167afbd93b95e95924dea3c2b423c583b7065c3b7678896a  Theames-2.0.2-macOS.dmg
+6242c96d5616cec920049c4770bb9dfb50b2f6dc4c2fa38c02a4acf543b2cd7e  Theames-2.0.2-Windows-x64.zip
