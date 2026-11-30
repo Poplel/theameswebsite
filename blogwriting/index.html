@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Blog writing — Theames</title>
+    <link rel="icon" href="/logo.png">
+    <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css">
+    <link rel="stylesheet" href="/style.css?v=20261130b">
+    <script src="/blog.js?v=20261130b" defer></script>
+    <script src="/blogwriting/blogwriting.js?v=20261130b" defer></script>
+</head>
+<body>
+    <div class="window app-window">
+        <div class="title-bar">
+            <div class="title-bar-text">Theames — Blog writing</div>
+            <div class="title-bar-controls">
+                <a href="/blog"><button aria-label="Close"></button></a>
+            </div>
+        </div>
+        <div class="app-body writer" data-site="theames" data-api="/blog-api/theames/" data-page="/blog/">
+            <main class="content sunken-panel">
+                <h1>Blog writing</h1>
+
+                <section id="login" hidden>
+                    <form id="login-form" class="writer-login">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" autocomplete="current-password" required>
+                        <button type="submit">Log in</button>
+                    </form>
+                    <p id="login-msg" class="writer-msg"></p>
+                </section>
+
+                <section id="writer" hidden>
+                    <div class="writer-bar">
+                        <button id="new-post" type="button">New post</button>
+                        <a href="/blog/?drafts" target="_blank" rel="noopener">View the blog (with drafts)</a>
+                        <span class="writer-spacer"></span>
+                        <button id="logout" type="button">Log out</button>
+                    </div>
+
+                    <h2>Posts</h2>
+                    <div class="table-scroll">
+                        <table class="writer-list">
+                            <thead><tr><th>Date</th><th>Title</th><th>Status</th><th></th></tr></thead>
+                            <tbody id="posts"></tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="editor-title">New post</h2>
+                    <form id="editor" class="writer-editor">
+                        <div class="field-row-stacked"><label for="f-title">Title</label><input id="f-title" required maxlength="200"></div>
+                        <div class="writer-grid">
+                            <div class="field-row-stacked"><label for="f-slug">Slug (the post's address)</label><input id="f-slug" required pattern="[a-z0-9][a-z0-9-]{0,79}" maxlength="80"></div>
+                            <div class="field-row-stacked"><label for="f-date">Date</label><input id="f-date" type="date" required></div>
+                            <div class="field-row-stacked"><label for="f-tags">Tags (comma separated)</label><input id="f-tags" maxlength="200"></div>
+                            <div class="field-row-stacked"><label for="f-author">Author</label><input id="f-author" maxlength="80"></div>
+                        </div>
+                        <div class="field-row-stacked"><label for="f-summary">Summary (shown in lists and the feed)</label><input id="f-summary" maxlength="500"></div>
+                        <div class="writer-panes">
+                            <div class="field-row-stacked"><label for="f-body">Post (Markdown)</label><textarea id="f-body" rows="22" required></textarea></div>
+                            <div class="field-row-stacked"><label>Preview</label><div id="preview" class="writer-preview blog-body"></div></div>
+                        </div>
+                        <div class="writer-bar">
+                            <button type="submit" data-draft="1">Save as draft</button>
+                            <button type="submit" data-draft="0">Publish</button>
+                            <span class="writer-spacer"></span>
+                            <button id="delete" type="button" hidden>Delete…</button>
+                        </div>
+                        <p id="editor-msg" class="writer-msg"></p>
+                    </form>
+                    <p class="muted" style="font-size:11px">Markdown: # headings, **bold**, *italic*, `code`, ``` code blocks ```, [links](https://…), ![images](https://…), - lists, &gt; quotes, --- lines. Changing or deleting a post keeps the old version on the server.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

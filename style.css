@@ -506,3 +506,19 @@ pre code { color: inherit; }
 .news { margin: 14px 0; }
 .news .blog-item { padding: 6px 0; }
 .news .blog-summary { font-size: 11px; }
+
+/* ---- blog writing (/blogwriting) ---- */
+.writer .content { max-width: none; }
+.writer-login { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+.writer-login input { width: 260px; }
+.writer-bar { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+.writer-spacer { flex: 1; }
+.writer-list td, .writer-list th { font-size: 11px; }
+.writer-editor input, .writer-editor textarea { width: 100%; box-sizing: border-box; }
+.writer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 6px 0; }
+.writer-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0; }
+.writer-panes textarea { font-family: monospace; font-size: 12px; min-height: 360px; }
+.writer-preview { border: 1px solid #808080; background: #fff; padding: 6px 10px; min-height: 360px; overflow: auto; max-height: 600px; }
+.writer-msg { font-size: 11px; min-height: 14px; }
+.writer-msg.bad { color: #a00; }
+@media (max-width: 800px) { .writer-panes { grid-template-columns: 1fr; } }

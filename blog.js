@@ -14,7 +14,8 @@
  *     data-mode    "list" = never open a post here (links go to data-page)
  *     data-title   suffix for document.title on a post page (e.g. " — Theames")
  *     data-hide-empty  CSS selector of an ancestor to hide while there are no posts (e.g. ".news")
- * Drafts are hidden unless the page URL has ?drafts.
+ * Drafts are hidden unless the page URL has ?drafts (a blog service then only sends them to a
+ * logged-in writer; see _server/blog/server.js).
  *
  * Markdown supported: # headings, paragraphs, **bold**, *italic*, `code`, ``` fenced code ```,
  * [links](url), ![images](url), - / * / 1. lists, > quotes, --- rules. All HTML in posts is shown as
@@ -155,7 +156,7 @@
 
         function renderPost(p, posts) {
             el.innerHTML = '<p class="blog-loading">Loading…</p>';
-            fetch(new URL(encodeURIComponent(p.slug) + ".md", postsDir))
+            fetch(new URL(encodeURIComponent(p.slug) + ".md", postsDir), { cache: "no-cache", credentials: "same-origin" })
                 .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
                 .then(function (md) {
                     document.title = p.title + titleSuffix;
@@ -172,7 +173,10 @@
                 .catch(function () { showError("Couldn't load this post."); });
         }
 
-        fetch(base, { cache: "no-cache" })
+        // with ?drafts, ask for drafts too (a blog service only returns them to a logged-in writer)
+        var indexUrl = new URL(base.href);
+        if (drafts) indexUrl.searchParams.set("drafts", "");
+        fetch(indexUrl, { cache: "no-cache", credentials: "same-origin" })
             .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
             .then(function (all) {
                 var posts = (Array.isArray(all) ? all : all.posts || [])

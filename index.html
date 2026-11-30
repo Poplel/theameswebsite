@@ -7,9 +7,9 @@
     <meta name="description" content="Theames — themes and mods for the Microsoft Teams desktop app, for Windows and macOS">
     <link rel="icon" href="/logo.png">
     <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css">
-    <link rel="stylesheet" href="/style.css?v=20261130a">
-    <script src="/sidebar.js?v=20261130a" defer></script>
-    <script src="/blog.js?v=20261130a" defer></script>
+    <link rel="stylesheet" href="/style.css?v=20261130b">
+    <script src="/sidebar.js?v=20261130b" defer></script>
+    <script src="/blog.js?v=20261130b" defer></script>
 </head>
 <body>
     <div class="window app-window">
@@ -50,23 +50,23 @@
 
                 <div class="news" hidden>
                     <h2>News</h2>
-                    <div data-blog data-index="/blog/posts.json" data-page="/blog/" data-mode="list" data-limit="3" data-hide-empty=".news"></div>
-                    <p class="muted" style="font-size:11px"><a href="/blog">All posts</a> · <a href="/blog/feed.xml">RSS</a></p>
+                    <div data-blog data-index="/blog-api/theames/posts.json" data-posts="/blog-api/theames/posts/" data-page="/blog/" data-mode="list" data-limit="3" data-hide-empty=".news"></div>
+                    <p class="muted" style="font-size:11px"><a href="/blog">All posts</a> · <a href="/blog-api/theames/feed.xml">RSS</a></p>
                 </div>
 
                 <h2 id="download">Download</h2>
                 <div class="downloads">
                     <div class="dl">
                         <h3>Windows</h3>
-                        <p>Windows 10 / 11, 64-bit (x64). Version 2.0.0, zip, 1.8&nbsp;MB.</p>
-                        <a class="dl-button" href="/downloads/Theames-2.0.0-Windows-x64.zip" download>Download for Windows</a>
-                        <p class="hash" title="SHA-256">SHA-256 b42144cbc5cd533dc063cba7f684ef3df167f1ab7b2745d8643b1a4091d3836e</p>
+                        <p>Windows 10 / 11, 64-bit (x64). Version 2.0.1, zip, 1.8&nbsp;MB.</p>
+                        <a class="dl-button" href="/downloads/Theames-2.0.1-Windows-x64.zip" download>Download for Windows</a>
+                        <p class="hash" title="SHA-256">SHA-256 846c087af98f9a689e361bf6a8f5a5c67a37516c1bb53f30fef14eba5720cfcf</p>
                     </div>
                     <div class="dl">
                         <h3>macOS</h3>
-                        <p>macOS 11 or newer, Apple silicon and Intel. Version 2.0.0, dmg, 6.1&nbsp;MB.</p>
-                        <a class="dl-button" href="/downloads/Theames-2.0.0-macOS.dmg" download>Download for Mac</a>
-                        <p class="hash" title="SHA-256">SHA-256 aab464e0a74f3317f9587429ef5bc173cb2a6df84721d7ec3a5af45b0769d6cf</p>
+                        <p>macOS 11 or newer, Apple silicon and Intel. Version 2.0.1, dmg, 6.1&nbsp;MB.</p>
+                        <a class="dl-button" href="/downloads/Theames-2.0.1-macOS.dmg" download>Download for Mac</a>
+                        <p class="hash" title="SHA-256">SHA-256 64d16f0e7f651f4c5d592bccceb930be5bdd34cfdd04fff9ed998dc2ed489451</p>
                     </div>
                 </div>
                 <p class="muted" style="font-size:11px">Needs the new Microsoft Teams app (the one built on WebView2). Checksums: <a href="/downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>. Source and releases on <a href="https://github.com/Poplel/theames">GitHub</a>.</p>
@@ -120,7 +120,7 @@
         <div class="status-bar">
             <p class="status-bar-field">theames.poplel.xyz</p>
             <p class="status-bar-field">Windows &amp; macOS</p>
-            <p class="status-bar-field">v2.0.0</p>
+            <p class="status-bar-field">v2.0.1</p>
         </div>
     </div>
 </body>
