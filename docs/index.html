@@ -7,8 +7,8 @@
     <meta name="description" content="How .theame files are built: the archive, manifest.json, mods, backgrounds, chat styles, icons and variables">
     <link rel="icon" href="/logo.png">
     <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css">
-    <link rel="stylesheet" href="/style.css?v=20261105b">
-    <script src="/sidebar.js?v=20261105b" defer></script>
+    <link rel="stylesheet" href="/style.css?v=20261130a">
+    <script src="/sidebar.js?v=20261130a" defer></script>
 </head>
 <body>
     <div class="window app-window">
@@ -116,8 +116,11 @@
                 <h2 id="mods">Mods</h2>
 <pre><code>"mods": [ { "name": "Compact sidebar", "entry": "mods/tweaks.js" } ]</code></pre>
                 <p>A mod is a JavaScript file that runs inside Teams. Users can turn on any number of mods at once, from any themes.
-                Theames runs the file in the global scope of every Teams page. It runs when the mod is switched on, and again each
-                time a Teams page loads.</p>
+                Theames runs the file in every Teams page: when the mod is switched on, and again each time a Teams page loads.
+                Since Theames 2.0 the file's code runs inside a function, as an extension script, so its top-level <code>var</code>s and
+                functions stay local to the mod rather than becoming page globals. To share something with the page, set it on
+                <code>window</code> yourself. Teams' content security policy blocks <code>eval</code> and <code>new Function</code>,
+                so don't build code from strings.</p>
                 <p>Mods can be switched off without restarting Teams. To make that possible, Theames records what a mod creates
                 <strong>while its file is running</strong>, and removes exactly those things when the mod is switched off:</p>
                 <ul>
@@ -252,11 +255,16 @@
                 </ul>
 
                 <h2 id="updates">Updates</h2>
-                <p>Theames 1.1 and newer keep installed themes up to date from the <a href="/marketplace">marketplace</a>. A few hours
-                apart, and when someone clicks <strong>Check now</strong> in the panel, it compares each installed theme's
-                <code>version</code> with the copy on the marketplace (same file name) and installs the marketplace copy when its version
-                is higher. The new version is applied straight away, and the user's choices and settings stay as they were. Each theme has
-                its own <strong>Update automatically</strong> switch in the panel, so users can keep a version they like.</p>
+                <p>Theames checks the <a href="/marketplace">marketplace</a> for newer versions of installed themes a few hours apart,
+                and when someone clicks <strong>Check now</strong> in the panel. It compares each installed theme's <code>version</code>
+                with the copy on the marketplace (same file name). Since Theames 2.0 a newer copy is only <em>offered</em>: the user is
+                asked, and it's installed when they choose <strong>Update</strong>. The new version is applied straight away, and the user's
+                choices and settings stay as they were. Each theme has its own <strong>Check for updates</strong> switch in the panel, so
+                users can keep a version they like.</p>
+                <p>Theames only offers a marketplace file whose SHA-256 is listed on the separate hashes server
+                (<code>hashes.pophosting.xyz</code>), so a new version reaches users once its hash is published there. Installed theme
+                files are also checked against the hash of the version the user trusted every time they load. A file that was edited in
+                place isn't loaded until the user trusts it again.</p>
                 <ul>
                     <li><strong>Raise <code>version</code> every time you change a theme</strong>, as numbers separated by dots
                     (<code>1.2.0</code> → <code>1.2.1</code>). A copy with the same version is never installed over an older one.</li>
@@ -288,11 +296,14 @@ with zipfile.ZipFile("MyTheme.theame", "w", zipfile.ZIP_DEFLATED) as z:
                 <h3>Testing</h3>
                 <ol class="steps">
                     <li>Copy the file into your themes folder and open the Theames panel in Teams. A theme with a broken archive or invalid
-                    <code>manifest.json</code> won't show up. Check the JSON for trailing commas and numbers written without quotes in <code>default</code>.</li>
+                    <code>manifest.json</code> won't show up. Check the JSON for trailing commas and numbers written without quotes in <code>default</code>.
+                    A file you add or rebuild yourself shows <strong>Trust…</strong>: click it and confirm in Theames' dialog before its parts load.</li>
                     <li>Switch each part on and <strong>off</strong>. After switching off, Teams should look exactly as it did before.</li>
-                    <li>To see errors, open <code>chrome://inspect</code> in Chrome or Edge while Theames is running, add
-                    <code>localhost:9222</code> under <em>Configure…</em>, and inspect the Teams page. Mod errors appear in the console
-                    as <code>[theames] mod … failed</code>.</li>
+                    <li>Theames 2 keeps Teams' debugging port closed, so there's no console to attach to while it runs. To see a mod's errors,
+                    quit Theames, start Teams yourself with <code>WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222</code>,
+                    open <code>chrome://inspect</code> in Chrome or Edge (add <code>localhost:9222</code> under <em>Configure…</em>), and run
+                    your mod's code in the Teams page's console. Quit that Teams when you're done: Theames restarts a Teams that has the port
+                    open.</li>
                 </ol>
 
                 <h2>Submitting</h2>
@@ -305,7 +316,7 @@ with zipfile.ZipFile("MyTheme.theame", "w", zipfile.ZIP_DEFLATED) as z:
         <div class="status-bar">
             <p class="status-bar-field">theames.poplel.xyz/docs</p>
             <p class="status-bar-field">.theame format</p>
-            <p class="status-bar-field">Theames 1.1.1</p>
+            <p class="status-bar-field">Theames 2.0.0</p>
         </div>
     </div>
 </body>

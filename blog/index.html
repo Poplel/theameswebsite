@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Theames</title>
+    <meta name="description" content="News and release notes for Theames, themes and mods for Microsoft Teams">
+    <link rel="icon" href="/logo.png">
+    <link rel="alternate" type="application/rss+xml" title="Theames blog" href="/blog/feed.xml">
+    <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css">
+    <link rel="stylesheet" href="/style.css?v=20261130a">
+    <script src="/sidebar.js?v=20261130a" defer></script>
+    <script src="/blog.js?v=20261130a" defer></script>
+</head>
+<body>
+    <div class="window app-window">
+        <div class="title-bar">
+            <div class="title-bar-text">Theames — Blog</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize" onclick="document.exitFullscreen()"></button>
+                <button aria-label="Maximize" onclick="document.documentElement.requestFullscreen()"></button>
+                <a href="/"><button aria-label="Close"></button></a>
+            </div>
+        </div>
+
+        <div class="app-body">
+            <nav class="sidebar">
+                <noscript>
+                    <div class="window nav">
+                        <div class="window-body">
+                            <p class="nav-heading">Theames</p>
+                            <ul>
+                                <li><a href="/">Home &amp; Download</a></li>
+                                <li><a href="/marketplace">Marketplace</a></li>
+                                <li><a href="/blog">Blog</a></li>
+                                <li><a href="/docs">.theame format</a></li>
+                                <li><a href="mailto:me@poplel.xyz">Submit a theame: me@poplel.xyz</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </noscript>
+            </nav>
+            <main class="content sunken-panel">
+                <h1>Blog</h1>
+                <p class="meta">News and release notes. <a href="/blog/feed.xml">RSS feed</a></p>
+                <div data-blog data-index="/blog/posts.json" data-posts="/blog/posts/" data-page="/blog/" data-title=" — Theames">
+                    <noscript><p>The blog needs JavaScript. The posts are plain Markdown files in <a href="/blog/posts/">/blog/posts/</a>.</p></noscript>
+                </div>
+            </main>
+        </div>
+
+        <div class="status-bar">
+            <p class="status-bar-field">theames.poplel.xyz</p>
+            <p class="status-bar-field">Blog</p>
+        </div>
+    </div>
+</body>
+</html>

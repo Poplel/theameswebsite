@@ -7,8 +7,9 @@
     <meta name="description" content="Theames — themes and mods for the Microsoft Teams desktop app, for Windows and macOS">
     <link rel="icon" href="/logo.png">
     <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css">
-    <link rel="stylesheet" href="/style.css?v=20261105b">
-    <script src="/sidebar.js?v=20261105b" defer></script>
+    <link rel="stylesheet" href="/style.css?v=20261130a">
+    <script src="/sidebar.js?v=20261130a" defer></script>
+    <script src="/blog.js?v=20261130a" defer></script>
 </head>
 <body>
     <div class="window app-window">
@@ -47,19 +48,25 @@
                     <strong>Get themes from the <a href="/marketplace">marketplace</a>.</strong></p>
                 </div>
 
+                <div class="news" hidden>
+                    <h2>News</h2>
+                    <div data-blog data-index="/blog/posts.json" data-page="/blog/" data-mode="list" data-limit="3" data-hide-empty=".news"></div>
+                    <p class="muted" style="font-size:11px"><a href="/blog">All posts</a> · <a href="/blog/feed.xml">RSS</a></p>
+                </div>
+
                 <h2 id="download">Download</h2>
                 <div class="downloads">
                     <div class="dl">
                         <h3>Windows</h3>
-                        <p>Windows 10 / 11, 64-bit (x64). Version 1.1.1, zip, 1.8&nbsp;MB.</p>
-                        <a class="dl-button" href="/downloads/Theames-1.1.1-Windows-x64.zip" download>Download for Windows</a>
-                        <p class="hash" title="SHA-256">SHA-256 d6e8cb3fb12ad2a384f455f7c1c9051523bc227a99581cb4c758d7ad2eb6caa5</p>
+                        <p>Windows 10 / 11, 64-bit (x64). Version 2.0.0, zip, 1.8&nbsp;MB.</p>
+                        <a class="dl-button" href="/downloads/Theames-2.0.0-Windows-x64.zip" download>Download for Windows</a>
+                        <p class="hash" title="SHA-256">SHA-256 b42144cbc5cd533dc063cba7f684ef3df167f1ab7b2745d8643b1a4091d3836e</p>
                     </div>
                     <div class="dl">
                         <h3>macOS</h3>
-                        <p>macOS 11 or newer, Apple silicon and Intel. Version 1.1.1, dmg, 6.1&nbsp;MB.</p>
-                        <a class="dl-button" href="/downloads/Theames-1.1.1-macOS.dmg" download>Download for Mac</a>
-                        <p class="hash" title="SHA-256">SHA-256 960e4a4d162c11756489ed81d161b34b6f5cce76034824dee4b923710b7c1a62</p>
+                        <p>macOS 11 or newer, Apple silicon and Intel. Version 2.0.0, dmg, 6.1&nbsp;MB.</p>
+                        <a class="dl-button" href="/downloads/Theames-2.0.0-macOS.dmg" download>Download for Mac</a>
+                        <p class="hash" title="SHA-256">SHA-256 aab464e0a74f3317f9587429ef5bc173cb2a6df84721d7ec3a5af45b0769d6cf</p>
                     </div>
                 </div>
                 <p class="muted" style="font-size:11px">Needs the new Microsoft Teams app (the one built on WebView2). Checksums: <a href="/downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>. Source and releases on <a href="https://github.com/Poplel/theames">GitHub</a>.</p>
@@ -84,7 +91,7 @@
                     <li>In Teams, open the <strong>...</strong> (Settings and more) menu and choose <strong>🎨 Theames</strong>. Click <strong>Open themes folder</strong> and drop the file in.</li>
                     <li>Select the parts you want. You can mix them across themes, for example a background from one theme with the chat style and mods of another. Changes apply straight away, with no restart.</li>
                 </ol>
-                <p>Theames keeps itself and your themes up to date. Each theme has its own <strong>Update automatically</strong> switch in the panel, and <strong>Settings</strong> at the bottom has the one for Theames itself and a <strong>Check now</strong> button.</p>
+                <p>Theames checks for new versions of itself and your themes, and asks before installing anything: a <strong>Theames updates available</strong> box appears in Teams, and nothing changes until you choose <strong>Update</strong>. <strong>Settings</strong> at the bottom of the panel lists what's available, and has <strong>Check for updates automatically</strong> and a <strong>Check now</strong> button. Each theme has its own <strong>Check for updates</strong> switch. Every download is checked against a SHA-256 hash published on a separate server (<code>hashes.pophosting.xyz</code>), not the one the file comes from. Installed theme files are checked every time they load, against the hashes of the versions you trusted. Those are kept in an encrypted store whose key is in the macOS Keychain or protected by your Windows login. A theme you add by hand waits until you click <strong>Trust…</strong> in the panel.</p>
 
                 <h2>What a theame can change</h2>
                 <ul>
@@ -98,10 +105,14 @@
                 Send finished ones to <a href="mailto:me@poplel.xyz?subject=Theame%20for%20the%20marketplace">me@poplel.xyz</a> to get them listed.</p>
 
                 <h2>How it works</h2>
-                <p>The new Teams draws its window in a Microsoft Edge WebView2. Theames starts Teams with WebView2's local debugging port
-                switched on, connects to it over the Chrome DevTools Protocol on <code>127.0.0.1</code>, and adds your selected theme parts
-                to every Teams page. Theames has no window of its own. On macOS it stays running in the background and reconnects
-                whenever Teams opens. On Windows it runs while Teams is open and quits when Teams does.</p>
+                <p>The new Teams draws its window in a Microsoft Edge WebView2. Theames starts Teams with a small browser extension that
+                Theames writes itself, and nothing else: since 2.0 there's no debugging port, so other programs on your computer can't take
+                control of Teams through Theames. The extension adds your selected theme parts to every Teams window. Mods are files
+                the browser injects, never code built from text.</p>
+                <p>The extension and Theames talk over an encrypted, paired channel. They pair once using a one-time code, then every
+                session gets its own AES-256 key from an elliptic-curve key exchange. Every message is encrypted and numbered, so it
+                can't be read, changed or replayed. Theames has no window of its own. On macOS it stays running in the background and
+                reconnects whenever Teams opens. On Windows it runs while Teams is open and quits when Teams does.</p>
                 <p>To remove it, use <strong>Uninstall Theames</strong> in the panel. That puts Teams back the way it was and keeps your downloaded themes.</p>
             </main>
         </div>
@@ -109,7 +120,7 @@
         <div class="status-bar">
             <p class="status-bar-field">theames.poplel.xyz</p>
             <p class="status-bar-field">Windows &amp; macOS</p>
-            <p class="status-bar-field">v1.1.1</p>
+            <p class="status-bar-field">v2.0.0</p>
         </div>
     </div>
 </body>
