@@ -7,6 +7,8 @@ Styled with [98.css](https://jdan.github.io/98.css/), same as the Nudibranch sit
 - `/` home and downloads, `/marketplace/`, `/docs/` (the .theame format), `404.html`.
 - `sidebar.html` is shared by every page (loaded by `sidebar.js`), including the "Made a theame?" box.
 - `downloads/` holds the release files the home page links to.
+- `sitemap.xml` (an index) lists `sitemap-pages.xml` (the static pages: edit it when you add a page) and the blog's live
+  `/blog-api/theames/sitemap.xml` (generated from the published posts). `robots.txt` points to it.
 - `_server/` is the nginx config and compose file the site runs with. It isn't served.
 
 ## Publishing

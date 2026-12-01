@@ -12,6 +12,7 @@
 //   GET  /<site>/posts.json          published posts (drafts too, for a logged-in writer)
 //   GET  /<site>/posts/<slug>.md     a published post (or a draft, for a logged-in writer)
 //   GET  /<site>/feed.xml            RSS of published posts
+//   GET  /<site>/sitemap.xml         sitemap of the blog page + published posts (for search engines)
 // Writer:
 //   POST /<site>/login {password}    -> HttpOnly session cookie (12 h)
 //   POST /<site>/logout
@@ -177,6 +178,15 @@ async function handle(req, res) {
     const title = esc(cfg.title || site + " blog");
     return send(res, 200, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>${title}</title>\n    <link>${esc(page)}</link>\n    <description>${title}</description>\n${items ? items + "\n" : ""}  </channel>\n</rss>\n`,
       { "Content-Type": "application/rss+xml; charset=utf-8" });
+  }
+  if (method === "GET" && rest.length === 1 && rest[0] === "sitemap.xml") {
+    const page = `${cfg.origin}${cfg.page || "/blog/"}`;
+    const posts = index(site).filter((p) => !p.draft && /^\d{4}-\d{2}-\d{2}$/.test(p.date));
+    const entry = (loc, lastmod) => `  <url>\n    <loc>${esc(loc)}</loc>\n` + (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "") + `  </url>`;
+    const newest = posts.reduce((m, p) => (p.date > m ? p.date : m), "");
+    const urls = [entry(page, newest)].concat(posts.map((p) => entry(`${page}?post=${p.slug}`, p.date)));
+    return send(res, 200, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+      { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "no-cache" });
   }
   if (method === "GET" && rest.length === 1 && rest[0] === "session") return send(res, 200, { loggedIn: !!writer });
 
